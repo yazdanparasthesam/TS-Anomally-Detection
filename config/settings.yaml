@@ -1,0 +1,41 @@
+# Safe default: synthetic data. Set source: prometheus (or ANOMALY_SOURCE=prometheus)
+# after checking the metric/label mapping against your exporter.
+source: demo
+prometheus:
+  url: http://localhost:9090
+  metric: nginx_vts_server_requests_total
+  host_label: host
+  host_regex: ".+"
+  instance_regex: ".*"
+  error_code: 5xx
+  # Trusted PromQL label-selector fragments, without braces. Empty means all codes.
+  total_selector: ""
+  error_selector: 'code="5xx"'
+  rate_window: 5m
+  timeout_seconds: 30
+  verify_tls: true
+  # Set token via ANOMALY_PROMETHEUS__TOKEN or PROMETHEUS_TOKEN, never in this file.
+history_days: 14
+evaluation_hours: 6
+step_seconds: 60
+training_step_seconds: 300
+timezone: Asia/Tehran
+refresh_seconds: 300
+retrain_seconds: 21600
+max_hosts: 200
+random_seed: 42
+detector:
+  min_training_samples: 500
+  min_history_days: 5
+  min_coverage: 0.65
+  seasonal_tolerance_minutes: 30
+  min_request_rps: 0.1
+  min_error_count: 10
+  min_error_ratio: 0.01
+  min_error_ratio_delta: 0.01
+  error_z_threshold: 4.5
+  error_ratio_z_threshold: 3.0
+  traffic_z_threshold: 5.0
+  isolation_percentile: 0.995
+  confirmation_points: 2
+  confirmation_window: 3
