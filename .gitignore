@@ -218,3 +218,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project-local secrets and compose files
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Ruff
+.ruff_cache/
